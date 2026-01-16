@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Page Title */
+h2 {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+/* Subtitle */
+.text-muted {
+    font-size: 0.95rem;
+}
+
+/* Task List Container */
+.list-group {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+/* Task Item */
+.list-group-item {
+    border: none;
+    padding: 18px 22px;
+    transition: all 0.25s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(0, 123, 255, 0.08);
+    transform: translateX(4px);
+}
+
+/* Task Title */
+.list-group-item h5 {
+    font-weight: 600;
+    color: #34495e;
+}
+
+/* Task Description */
+.list-group-item p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* View Details Link */
+.list-group-item small.text-primary {
+    font-weight: 600;
+}
+
+/* Empty State Alert */
+.alert-success {
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.2);
+}
+
+.alert-heading {
+    font-weight: 700;
+}
+
+/* Mobile Friendly */
+@media (max-width: 768px) {
+    .list-group-item {
+        padding: 15px;
+    }
+
+    .list-group-item h5 {
+        font-size: 1rem;
+    }
+}
+</style>
+
+<h2>🛠️ My Pending Tasks</h2>
+<p class="text-muted">Click on a task to view details and instructions.</p>
+
+{% if tasks %}
+    <div class="list-group mt-3">
+    {% for task in tasks %}
+        <a href="{{ url_for('farm.task_detail', task_id=task.id) }}" class="list-group-item list-group-item-action flex-column align-items-start">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ task.title }}</h5>
+                <small class="text-muted">{{ task.created_at.strftime('%Y-%m-%d') }}</small>
+            </div>
+            <p class="mb-1 text-truncate">{{ task.description }}</p>
+            <small class="text-primary">View Details &rarr;</small>
+        </a>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-success mt-3" role="alert">
+        <h4 class="alert-heading">All caught up!</h4>
+        <p>You have no pending tasks. Great job!</p>
+    </div>
+{% endif %}
+{% endblock %}
